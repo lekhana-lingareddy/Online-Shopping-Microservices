@@ -1,0 +1,255 @@
+{
+  "info": {
+    "name": "Online Shopping Microservices API",
+    "description": "Complete Postman collection for testing Product, User, Order, Payment services via API Gateway (port 8080) and Eureka Server (port 8761).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Product Service (via Gateway)",
+      "item": [
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop\",\n  \"description\": \"Dell Inspiron Laptop\",\n  \"price\": 55000,\n  \"quantity\": 10,\n  \"category\": \"Electronics\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Search Products by Name",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/products/search?name=Laptop"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HP Laptop\",\n  \"description\": \"HP Pavilion Laptop\",\n  \"price\": 60000,\n  \"quantity\": 15,\n  \"category\": \"Electronics\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{gatewayUrl}}/api/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. User Service (via Gateway)",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"Password@123\",\n  \"phone\": \"9876543210\",\n  \"address\": \"MG Road, Bengaluru, Karnataka\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Aarav S.\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"9876543211\",\n  \"address\": \"Indiranagar, Bengaluru\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": "{{gatewayUrl}}/api/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Order Service (via Gateway + OpenFeign)",
+      "item": [
+        {
+          "name": "Place Order (Successful Payment)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 2,\n  \"paymentMethod\": \"UPI\",\n  \"simulatePaymentFailure\": false\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Place Order (Simulated Payment Failure -> Stock Restored)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 1,\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"simulatePaymentFailure\": true\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Get Orders by User ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/orders/user/{{userId}}"
+          }
+        },
+        {
+          "name": "Update Order Status (SHIPPED)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SHIPPED\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders/{{orderId}}/status"
+          }
+        },
+        {
+          "name": "Cancel Order (Restores Stock)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELLED\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders/{{orderId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payment Service (via Gateway)",
+      "item": [
+        {
+          "name": "Process Simulated Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": 1,\n  \"userId\": 1,\n  \"amount\": 55000,\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": "{{gatewayUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/payments/{{paymentId}}"
+          }
+        },
+        {
+          "name": "Get Payments by Order ID",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/payments/order/{{orderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Infrastructure Health & Discovery",
+      "item": [
+        {
+          "name": "Eureka Registered Apps",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{eurekaUrl}}/eureka/apps"
+          }
+        },
+        {
+          "name": "Gateway Active Routes",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/actuator/gateway/routes"
+          }
+        },
+        {
+          "name": "Gateway Health",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/actuator/health"
+          }
+        }
+      ]
+    }
+  ]
+}
